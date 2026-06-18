@@ -1,15 +1,24 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
 const props = withDefaults(
   defineProps<{
     images: string[]
     height?: string
+    aspectRatio?: string
   }>(),
   {
-    height: '400px',
+    height: undefined,
+    aspectRatio: '16 / 9',
   },
 )
+
+const mainStyle = computed(() => {
+  if (props.height) {
+    return { height: props.height }
+  }
+  return { aspectRatio: props.aspectRatio }
+})
 
 const activeIndex = ref(0)
 
@@ -37,11 +46,11 @@ function onNext(): void {
 <template>
   <div class="image-carousel">
     <!-- 主图区域 -->
-    <div class="image-carousel__main" :style="{ height }">
+    <div class="image-carousel__main" :style="mainStyle">
       <el-image
         v-if="images.length > 0"
         :src="images[activeIndex]"
-        fit="contain"
+        fit="cover"
         lazy
         class="image-carousel__main-img"
       />

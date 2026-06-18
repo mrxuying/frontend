@@ -64,7 +64,7 @@ onMounted(() => {
   <div class="home-page">
     <!-- 轮播图 -->
     <section class="home-page__banner">
-      <ImageCarousel :images="banners" height="360px" />
+      <ImageCarousel :images="banners" height="360px"/>
     </section>
 
     <!-- 分类导航 -->
